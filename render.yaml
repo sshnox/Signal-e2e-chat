@@ -1,0 +1,13 @@
+# Render Blueprint — deploys the relay/key-directory server.
+# The clients run locally on each user's machine and connect to this URL.
+services:
+  - type: web
+    name: signal-style-e2e-chat
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22"

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E2E Chat Relay · status</title>
+<style>
+  :root { --bg:#0b0d10; --card:#14171d; --line:#232830; --text:#e7e9ee; --mut:#8a93a3; --acc:#4ade80; --acc2:#38bdf8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
+    min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:32px; max-width:640px; width:100%; }
+  h1 { font-size:20px; display:flex; align-items:center; gap:10px; margin-bottom:4px; }
+  .lock { width:26px;height:26px;border-radius:7px;background:var(--acc);display:grid;place-items:center;color:#06240f;font-size:15px; }
+  .sub { color:var(--mut); margin-bottom:22px; }
+  .status { display:flex; align-items:center; gap:9px; padding:11px 14px; background:#0e1b12; border:1px solid #1f3a27; border-radius:9px; margin-bottom:22px; }
+  .dot { width:9px;height:9px;border-radius:50%; background:var(--acc); box-shadow:0 0 10px var(--acc); }
+  .row { display:flex; justify-content:space-between; padding:9px 0; border-top:1px solid var(--line); }
+  .row:first-of-type { border-top:none; }
+  .k { color:var(--mut); } .v { color:var(--acc2); }
+  .note { margin-top:22px; padding:14px; background:#0d1117; border:1px solid var(--line); border-radius:9px; color:var(--mut); font-size:13px; }
+  code { color:var(--acc2); }
+  b { color:var(--text); }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1><span class="lock">🔒</span> E2E Chat Relay</h1>
+    <div class="sub">X3DH / PQXDH + Double Ratchet · powered by libsignal</div>
+
+    <div class="status"><span class="dot"></span> Relay is running</div>
+
+    <div class="row"><span class="k">registered users</span><span class="v" id="users">…</span></div>
+    <div class="row"><span class="k">role</span><span class="v">key directory + ciphertext relay</span></div>
+    <div class="row"><span class="k">plaintext visible to server</span><span class="v">never</span></div>
+    <div class="row"><span class="k">crypto on server</span><span class="v">none (zero libsignal imports)</span></div>
+
+    <div class="note">
+      This server only stores <b>public keys</b> and forwards <b>opaque ciphertext</b>.
+      All encryption happens on the clients. To chat, run the CLI client locally:<br><br>
+      <code>SERVER_URL=&lt;this-url&gt; USERNAME=alice npm run client</code>
+    </div>
+  </div>
+<script>
+  fetch('/healthz').then(r=>r.json()).then(d=>{
+    document.getElementById('users').textContent = d.users ?? 0;
+  }).catch(()=>{ document.getElementById('users').textContent = '—'; });
+</script>
+</body>
+</html>
